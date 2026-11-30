@@ -26,7 +26,7 @@
       "url": "<%= HtmlUtil.esc(seoBase) %>/"
     }
     </script>
-    <link rel="stylesheet" href="../css/main/index.css">
+    <link rel="stylesheet" href="../css/main/index.css?v=20261130">
     <link rel="icon" href="${pageContext.request.contextPath}/favicon.ico" sizes="any">
     <link rel="icon" href="${pageContext.request.contextPath}/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="${pageContext.request.contextPath}/apple-touch-icon.png">
@@ -270,6 +270,15 @@
                 </div>
                 <button type="button" class="btn-checklist" onclick="location.href='../main/checklist.jsp'">체크리스트 보기</button>
             </div>
+
+            <a class="welcome-card" href="../noticeboard/content.jsp?num=<%= util.SiteInfo.WELCOME_POST_NUM %>">
+                <span class="welcome-icon">👋</span>
+                <span class="welcome-text">
+                    <span class="welcome-title">자취의 품격에 처음 오셨나요?</span>
+                    <span class="welcome-desc">사이트 소개와 이용 방법 알아보기</span>
+                </span>
+                <span class="welcome-arrow">›</span>
+            </a>
         </aside>
     </div>
 

@@ -10,3 +10,5 @@ body { font-family: 'Malgun Gothic', sans-serif; margin: 30px; background-color:
         .btn { padding: 8px 18px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
         .btn-submit { background-color: #007bff; color: white; }
         .btn-cancel { background-color: #6c757d; color: white; }
+.notice-pin-check { display: inline-flex !important; align-items: center; gap: 6px; margin-top: 10px; font-weight: 600 !important; cursor: pointer; }
+.notice-pin-check input { width: 16px; height: 16px; accent-color: #f97316; }

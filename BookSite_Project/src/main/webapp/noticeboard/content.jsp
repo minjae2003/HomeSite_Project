@@ -28,7 +28,7 @@
     // pageNum은 숫자만 허용 (링크/스크립트에 그대로 출력되므로 반사형 XSS 방지)
     if (pageNum == null || !pageNum.matches("\\d{1,9}")) pageNum = "1";
     category = (category == null) ? "ALL" : category.trim().toUpperCase();
-    if (!java.util.Arrays.asList("ALL", "FIX", "NORMAL").contains(category)) category = "ALL";
+    if (!java.util.Arrays.asList("ALL", "FIX", "NORMAL", "EVENT").contains(category)) category = "ALL";
 
     if (numParam == null || !numParam.trim().matches("\\d{1,9}")) {
         response.sendRedirect("list.jsp");
@@ -48,7 +48,7 @@
     }
 
     boolean isLiked = dao.hasUserLiked(num, sessionUserId);
-    boolean isFixed = "FIX".equals(article.getNoticeType());
+    boolean isFixed = article.isNoticePinned();
 
     boolean canManage = isAdminUser;
 
@@ -124,7 +124,8 @@
 
 <div class="container">
     <div class="card">
-        <span class="notice-badge <%= isFixed ? "FIX" : "NORMAL" %>"><%= isFixed ? "📌 고정공지" : "📝 일반공지" %></span>
+        <% boolean isEvent = article.isEvent(); %>
+        <span class="notice-badge <%= isEvent ? "EVENT" : isFixed ? "FIX" : "NORMAL" %>"><%= isEvent ? (isFixed ? "📌 🎉 고정 이벤트" : "🎉 이벤트공지") : (isFixed ? "📌 고정공지" : "📝 일반공지") %></span>
         <h1 class="post-title"><%= escAttr(article.getSubject()) %></h1>
         <div class="post-meta">
             <span>작성자: <b><%= escAttr(articleWriter) %></b></span>
@@ -160,6 +161,14 @@
 
             <div>
                 <% if (canManage) { %>
+                    <form method="post" action="pinPro.jsp" style="display:inline; margin:0;">
+                        <input type="hidden" name="_csrf" value="<%= util.CsrfUtil.token(session) %>">
+                        <input type="hidden" name="num" value="<%= num %>">
+                        <input type="hidden" name="pageNum" value="<%= pageNum %>">
+                        <input type="hidden" name="category" value="<%= category %>">
+                        <input type="hidden" name="action" value="<%= isFixed ? "unpin" : "pin" %>">
+                        <button type="submit" class="btn btn-pin<%= isFixed ? " pinned" : "" %>"><%= isFixed ? "📌 고정 해제" : "📌 맨 위 고정" %></button>
+                    </form>
                     <button class="btn" style="background:#f1f5f9;" onclick="location.href='updateForm.jsp?num=<%= num %>&pageNum=<%= pageNum %>&category=<%= category %>'">수정</button>
                     <form method="post" action="deletePro.jsp" style="display:inline; margin:0;"
                           onsubmit="return confirm('정말 삭제하시겠습니까?');">

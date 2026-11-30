@@ -362,6 +362,27 @@ a { text-decoration: none; color: inherit; }
     background-color: #3b6cd4;
 }
 
+/* 사이드바: 환영글 바로가기 카드 */
+.welcome-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 16px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+.welcome-card:hover { background: #ffedd5; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(249, 115, 22, 0.15); }
+.welcome-card:focus-visible { outline: 3px solid #fdba74; outline-offset: 2px; }
+.welcome-icon { font-size: 26px; line-height: 1; flex-shrink: 0; }
+.welcome-text { word-break: keep-all; display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.welcome-title { font-size: 14px; font-weight: 700; color: #111827; }
+.welcome-desc { font-size: 12.5px; color: #6b7280; line-height: 1.4; }
+.welcome-arrow { font-size: 24px; color: #f97316; font-weight: 700; line-height: 1; flex-shrink: 0; }
+
 .btn-logout { background-color: #4b5563; }
 .btn-logout small { font-weight: 500; font-size: 11px; color: #e5e7eb; display: block; margin-top: 2px; }
 

@@ -90,7 +90,13 @@ public class BoardUploadServlet extends HttpServlet {
             alertAndRedirect(response, "공지사항은 관리자만 작성할 수 있습니다.", request.getContextPath() + "/noticeboard/list.jsp");
             return;
         }
-        if (isNotice && !"FIX".equals(noticeType)) noticeType = "NORMAL";
+        // 공지 작성·수정 화면: 유형(공지/이벤트) + 맨 위 고정 체크로 최종 값 결정
+        String noticeKind = request.getParameter("noticeKind");
+        if (isNotice && noticeKind != null) {
+            boolean pin = "Y".equals(request.getParameter("noticePin"));
+            noticeType = "EVENT".equals(noticeKind) ? (pin ? "EVENT_FIX" : "EVENT") : (pin ? "FIX" : "NORMAL");
+        }
+        if (isNotice && !java.util.Arrays.asList("FIX", "NORMAL", "EVENT", "EVENT_FIX").contains(noticeType)) noticeType = "NORMAL";
 
         if (category == null) category = "";
         category = category.trim().toUpperCase();
@@ -237,7 +243,10 @@ public class BoardUploadServlet extends HttpServlet {
             article.setContent(content);
 
             if (isNotice) {
-                if (noticeFromFreeboard) noticeType = "FIX".equals(existing.getNoticeType()) ? "FIX" : "NORMAL";
+                if (noticeFromFreeboard) {
+                    String old = existing.getNoticeType();
+                    noticeType = java.util.Arrays.asList("FIX", "EVENT", "EVENT_FIX").contains(old) ? old : "NORMAL";
+                }
                 article.setNoticeType(noticeType);
                 boardDao.updateNotice(article);
             } else {

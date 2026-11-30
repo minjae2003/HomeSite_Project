@@ -57,4 +57,8 @@ public class BoardVO {
     public String getNoticeType() { return noticeType != null ? noticeType : "NORMAL"; }
     public void setNoticeType(String noticeType) { this.noticeType = noticeType; }
     public boolean isPinned() { return "FIX".equals(noticeType); }
+    /** 공지사항 게시판: 고정공지 또는 고정 이벤트 */
+    public boolean isNoticePinned() { return "FIX".equals(noticeType) || "EVENT_FIX".equals(noticeType); }
+    /** 공지사항 게시판: 이벤트 글 (고정 여부 무관) */
+    public boolean isEvent() { return "EVENT".equals(noticeType) || "EVENT_FIX".equals(noticeType); }
 }

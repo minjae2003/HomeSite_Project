@@ -520,6 +520,27 @@ public class BoardDAO {
         }
     }
 
+    /** 관리자: 공지/이벤트 글 상단 고정·해제 (일반공지↔고정공지, 이벤트↔고정 이벤트) */
+    public boolean setNoticePinned(int num, boolean pinned) {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        try {
+            conn = getConnection();
+            pstmt = conn.prepareStatement(
+                "UPDATE BOARD SET category = CASE WHEN category IN ('EVENT', 'EVENT_FIX') THEN ? ELSE ? END " +
+                "WHERE num = ? AND board_type = 'NOTICE'");
+            pstmt.setString(1, pinned ? "EVENT_FIX" : "EVENT");
+            pstmt.setString(2, pinned ? "FIX" : "NORMAL");
+            pstmt.setInt(3, num);
+            return pstmt.executeUpdate() == 1;
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            return false;
+        } finally {
+            close(conn, pstmt, null);
+        }
+    }
+
     public void deleteArticle(int num) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -547,10 +568,11 @@ public class BoardDAO {
             conn = getConnection();
             String sql = "SELECT COUNT(*) FROM BOARD WHERE board_type = 'NOTICE'";
             boolean filter = noticeType != null && !noticeType.isEmpty() && !"ALL".equalsIgnoreCase(noticeType);
-            if (filter) sql += " AND category = ?";
+            boolean eventFilter = filter && "EVENT".equalsIgnoreCase(noticeType);   // 이벤트 탭: 고정 이벤트 포함
+            if (filter) sql += eventFilter ? " AND category IN ('EVENT', 'EVENT_FIX')" : " AND category = ?";
 
             pstmt = conn.prepareStatement(sql);
-            if (filter) pstmt.setString(1, noticeType);
+            if (filter && !eventFilter) pstmt.setString(1, noticeType);
 
             rs = pstmt.executeQuery();
             if (rs.next()) {
@@ -577,13 +599,14 @@ public class BoardDAO {
             conn = getConnection();
             String sql = "SELECT COUNT(*) FROM BOARD WHERE board_type = 'NOTICE' AND (subject LIKE ? OR content LIKE ?)";
             boolean filter = noticeType != null && !noticeType.isEmpty() && !"ALL".equalsIgnoreCase(noticeType);
-            if (filter) sql += " AND category = ?";
+            boolean eventFilter = filter && "EVENT".equalsIgnoreCase(noticeType);   // 이벤트 탭: 고정 이벤트 포함
+            if (filter) sql += eventFilter ? " AND category IN ('EVENT', 'EVENT_FIX')" : " AND category = ?";
 
             pstmt = conn.prepareStatement(sql);
             String likeword = "%" + keyword.trim() + "%";
             pstmt.setString(1, likeword);
             pstmt.setString(2, likeword);
-            if (filter) pstmt.setString(3, noticeType);
+            if (filter && !eventFilter) pstmt.setString(3, noticeType);
 
             rs = pstmt.executeQuery();
             if (rs.next()) {
@@ -607,13 +630,14 @@ public class BoardDAO {
             String sql = "SELECT b.*, (SELECT COUNT(*) FROM BOARD_COMMENT c WHERE c.board_num = b.num) AS comment_count " +
                          "FROM BOARD b WHERE b.board_type = 'NOTICE'";
             boolean filter = noticeType != null && !noticeType.isEmpty() && !"ALL".equalsIgnoreCase(noticeType);
-            if (filter) sql += " AND b.category = ?";
+            boolean eventFilter = filter && "EVENT".equalsIgnoreCase(noticeType);   // 이벤트 탭: 고정 이벤트 포함
+            if (filter) sql += eventFilter ? " AND b.category IN ('EVENT', 'EVENT_FIX')" : " AND b.category = ?";
 
-            sql += " ORDER BY CASE WHEN b.category = 'FIX' THEN 0 ELSE 1 END, b.num DESC LIMIT ?, ?";
+            sql += " ORDER BY CASE WHEN b.category IN ('FIX', 'EVENT_FIX') THEN 0 ELSE 1 END, b.num DESC LIMIT ?, ?";
 
             pstmt = conn.prepareStatement(sql);
             int idx = 1;
-            if (filter) pstmt.setString(idx++, noticeType);
+            if (filter && !eventFilter) pstmt.setString(idx++, noticeType);
             pstmt.setInt(idx++, start);
             pstmt.setInt(idx++, count);
 
@@ -660,16 +684,17 @@ public class BoardDAO {
             String sql = "SELECT b.*, (SELECT COUNT(*) FROM BOARD_COMMENT c WHERE c.board_num = b.num) AS comment_count " +
                          "FROM BOARD b WHERE b.board_type = 'NOTICE' AND (b.subject LIKE ? OR b.content LIKE ?)";
             boolean filter = noticeType != null && !noticeType.isEmpty() && !"ALL".equalsIgnoreCase(noticeType);
-            if (filter) sql += " AND b.category = ?";
+            boolean eventFilter = filter && "EVENT".equalsIgnoreCase(noticeType);   // 이벤트 탭: 고정 이벤트 포함
+            if (filter) sql += eventFilter ? " AND b.category IN ('EVENT', 'EVENT_FIX')" : " AND b.category = ?";
 
-            sql += " ORDER BY CASE WHEN b.category = 'FIX' THEN 0 ELSE 1 END, b.num DESC LIMIT ?, ?";
+            sql += " ORDER BY CASE WHEN b.category IN ('FIX', 'EVENT_FIX') THEN 0 ELSE 1 END, b.num DESC LIMIT ?, ?";
 
             pstmt = conn.prepareStatement(sql);
             int idx = 1;
             String likeword = "%" + keyword.trim() + "%";
             pstmt.setString(idx++, likeword);
             pstmt.setString(idx++, likeword);
-            if (filter) pstmt.setString(idx++, noticeType);
+            if (filter && !eventFilter) pstmt.setString(idx++, noticeType);
             pstmt.setInt(idx++, start);
             pstmt.setInt(idx++, count);
 

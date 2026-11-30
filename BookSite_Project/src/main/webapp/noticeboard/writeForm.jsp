@@ -51,16 +51,21 @@
             <input type="hidden" name="redirectBoard" value="noticeboard">
             <div class="form-group">
                 <label class="form-label">공지 유형</label>
+                <% boolean wfEvent = "EVENT".equalsIgnoreCase(request.getParameter("type")); %>
+                <input type="hidden" name="noticeType" value="NORMAL">
                 <div class="category-select-group">
                     <label>
-                        <input type="radio" name="noticeType" value="NORMAL" checked>
-                        <span class="cat-btn">📝 일반공지</span>
+                        <input type="radio" name="noticeKind" value="NOTICE" <%= wfEvent ? "" : "checked" %>>
+                        <span class="cat-btn">📝 공지사항</span>
                     </label>
                     <label>
-                        <input type="radio" name="noticeType" value="FIX">
-                        <span class="cat-btn">📌 고정공지</span>
+                        <input type="radio" name="noticeKind" value="EVENT" <%= wfEvent ? "checked" : "" %>>
+                        <span class="cat-btn">🎉 이벤트공지</span>
                     </label>
                 </div>
+                <label class="notice-pin-check">
+                    <input type="checkbox" name="noticePin" value="Y"> 📌 목록 맨 위에 고정
+                </label>
             </div>
 
             <div class="form-group">

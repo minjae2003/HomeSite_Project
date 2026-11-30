@@ -12,6 +12,7 @@
         .notice-badge { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
         .notice-badge.FIX { background: #ffebee; color: #c62828; }
         .notice-badge.NORMAL { background: #e3f2fd; color: #1565c0; }
+        .notice-badge.EVENT { background: #fff3e0; color: #e65100; }
 
         .post-title { font-size: 22px; font-weight: 800; color: #1e293b; margin-bottom: 12px; }
         .post-meta { display: flex; gap: 15px; font-size: 13px; color: #64748b; border-bottom: 1px solid #f0f0f0; padding-bottom: 15px; margin-bottom: 20px; }
@@ -70,3 +71,6 @@
 
 .post-content a, .comment-text a { color: #2563eb; text-decoration: underline; word-break: break-all; }
 .post-content a:hover, .comment-text a:hover { color: #1d4ed8; }
+
+.btn-pin { background: #fff7ed; color: #c2410c; }
+.btn-pin.pinned { background: #ffedd5; }

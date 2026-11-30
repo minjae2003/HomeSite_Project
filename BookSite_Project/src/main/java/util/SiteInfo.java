@@ -20,6 +20,8 @@ public final class SiteInfo {
     public static final String MAIL_FROM;          // 안내 메일 보내는 주소 (AWS SES에서 도메인 인증 필요)
     public static final String MAIL_FROM_NAME;
 
+    public static final int WELCOME_POST_NUM;          // 메인 사이드바 "처음 오셨나요?" 카드가 여는 환영글 번호
+
     public static final String POLICY_VERSION;
     public static final String EFFECTIVE_DATE;
 
@@ -33,6 +35,8 @@ public final class SiteInfo {
 
         MAIL_FROM = "no-reply@jachiclass.com";
         MAIL_FROM_NAME = "자취의 품격";
+
+        WELCOME_POST_NUM = 39;
 
         POLICY_VERSION = "2026-11-09";
         EFFECTIVE_DATE = "2026년 11월 9일";

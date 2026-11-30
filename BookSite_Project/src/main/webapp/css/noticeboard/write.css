@@ -65,3 +65,5 @@
         .btn-submit:hover { background: #e64a19; }
         .btn-cancel { background: #edf2f7; color: #4a5568; }
         .btn-cancel:hover { background: #e2e8f0; }
+.notice-pin-check { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 14px; font-weight: 600; color: #374151; cursor: pointer; }
+.notice-pin-check input { width: 16px; height: 16px; accent-color: #f97316; }

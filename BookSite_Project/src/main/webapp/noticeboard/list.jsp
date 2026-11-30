@@ -13,7 +13,7 @@
     String category = request.getParameter("category");
     // 링크/폼에 그대로 출력되므로 허용된 값만 사용 (반사형 XSS 방지)
     category = (category == null) ? "ALL" : category.trim().toUpperCase();
-    if (!java.util.Arrays.asList("ALL", "FIX", "NORMAL").contains(category)) category = "ALL";
+    if (!java.util.Arrays.asList("ALL", "FIX", "NORMAL", "EVENT").contains(category)) category = "ALL";
 
     String keyword = request.getParameter("keyword");
     if (keyword != null) keyword = keyword.trim();
@@ -91,14 +91,15 @@
         <a href="list.jsp?category=ALL<%= keywordQuery %>" class="tab-item <%= "ALL".equals(category) ? "active" : "" %>">전체보기</a>
         <a href="list.jsp?category=FIX<%= keywordQuery %>" class="tab-item <%= "FIX".equals(category) ? "active" : "" %>">📌 고정공지</a>
         <a href="list.jsp?category=NORMAL<%= keywordQuery %>" class="tab-item <%= "NORMAL".equals(category) ? "active" : "" %>">📝 일반공지</a>
+        <a href="list.jsp?category=EVENT<%= keywordQuery %>" class="tab-item <%= "EVENT".equals(category) ? "active" : "" %>">🎉 이벤트공지</a>
     </div>
 
     <div class="top-bar">
         <span style="font-size: 14px; color: #666;">
-            총 <b><%= totalCount %></b>개의 공지사항
+            총 <b><%= totalCount %></b>개의 <%= "EVENT".equals(category) ? "이벤트" : "공지사항" %>
         </span>
         <% if ("ADMIN".equals(sessionRole)) { %>
-        <a href="writeForm.jsp" class="btn-write">✏️ 글쓰기</a>
+        <a href="writeForm.jsp<%= "EVENT".equals(category) ? "?type=EVENT" : "" %>" class="btn-write">✏️ 글쓰기</a>
         <% } %>
     </div>
 
@@ -117,20 +118,22 @@
                     if (totalCount == 0) {
                 %>
                 <tr>
-                    <td colspan="4" style="text-align: center; padding: 40px; color: #999;">등록된 공지사항이 없습니다.</td>
+                    <td colspan="4" style="text-align: center; padding: 40px; color: #999;"><%= "EVENT".equals(category) ? "진행 중인 이벤트가 없습니다." : "등록된 공지사항이 없습니다." %></td>
                 </tr>
                 <%
                     } else {
                         for (BoardVO article : articleList) {
                             String catCode = article.getNoticeType();
-                            String catName = "FIX".equals(catCode) ? "고정공지" : "일반공지";
-                            boolean isFixed = "FIX".equals(catCode);
+                            boolean isFixed = article.isNoticePinned();
+                            boolean isEvent = article.isEvent();
+                            catCode = isEvent ? "EVENT" : isFixed ? "FIX" : "NORMAL";
+                            String catName = isEvent ? (isFixed ? "📌 🎉 이벤트" : "🎉 이벤트") : (isFixed ? "📌 고정공지" : "일반공지");
 
                             String dateStr = article.getRegDate() != null ? sdf.format(article.getRegDate()) : "";
                 %>
                 <tr class="<%= isFixed ? "fixed-row" : "" %>">
                     <td>
-                        <span class="cat-badge <%= catCode %>"><%= (isFixed ? "📌 " : "") + catName %></span>
+                        <span class="cat-badge <%= catCode %>"><%= catName %></span>
                         <a href="content.jsp?num=<%= article.getNum() %>&pageNum=<%= pageNum %>&category=<%= category %>" class="subject-link">
                             <%= HtmlUtil.esc(article.getSubject()) %>
                         </a>

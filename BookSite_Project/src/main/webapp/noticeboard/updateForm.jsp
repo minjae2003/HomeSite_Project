@@ -9,7 +9,7 @@
     String category = request.getParameter("category");
     if (pageNum == null || !pageNum.matches("\\d{1,9}")) pageNum = "1";
     category = (category == null) ? "ALL" : category.trim().toUpperCase();
-    if (!java.util.Arrays.asList("ALL", "FIX", "NORMAL").contains(category)) category = "ALL";
+    if (!java.util.Arrays.asList("ALL", "FIX", "NORMAL", "EVENT").contains(category)) category = "ALL";
 
     if (numStr == null || !numStr.trim().matches("\\d{1,9}")) {
         out.println("<script>alert('잘못된 접근입니다.'); history.go(-1);</script>");
@@ -63,10 +63,14 @@
 
         <div class="form-group">
             <label>공지 유형</label>
+            <input type="hidden" name="noticeType" value="NORMAL">
             <div class="notice-type-group">
-                <label><input type="radio" name="noticeType" value="NORMAL" <%= !"FIX".equals(board.getNoticeType()) ? "checked" : "" %>> 📝 일반공지</label>
-                <label><input type="radio" name="noticeType" value="FIX" <%= "FIX".equals(board.getNoticeType()) ? "checked" : "" %>> 📌 고정공지</label>
+                <label><input type="radio" name="noticeKind" value="NOTICE" <%= board.isEvent() ? "" : "checked" %>> 📝 공지사항</label>
+                <label><input type="radio" name="noticeKind" value="EVENT" <%= board.isEvent() ? "checked" : "" %>> 🎉 이벤트공지</label>
             </div>
+            <label class="notice-pin-check">
+                <input type="checkbox" name="noticePin" value="Y" <%= board.isNoticePinned() ? "checked" : "" %>> 📌 목록 맨 위에 고정
+            </label>
         </div>
 
         <div class="form-group">
