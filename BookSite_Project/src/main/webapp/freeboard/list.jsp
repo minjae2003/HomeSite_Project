@@ -180,7 +180,8 @@ SimpleDateFormat sdf = new SimpleDateFormat("yyyy.MM.dd");
 						</span> <%
  }
  %></td>
-						<td><%=HtmlUtil.esc(article.getWriterNickname() != null ? article.getWriterNickname() : article.getWriter())%></td>
+						<% String listWriter = article.getWriterNickname() != null ? article.getWriterNickname() : article.getWriter(); %>
+						<td><span class="writer-cell"><%= util.Avatar.html(request.getContextPath(), article.getWriterProfileImg(), listWriter, "sm") %><span class="writer-name"><%= HtmlUtil.esc(listWriter) %></span></span></td>
 						<td><%=dateStr%></td>
 						<td style="text-align: center;"><span
 							class="<%="BEST".equals(category) ? "readcount-text" : ""%>">

@@ -127,7 +127,7 @@
     <div class="card">
         <h1 class="post-title"><% if (article.isPinned()) { %><span class="pin-badge">📌 고정</span> <% } %><%= escAttr(article.getSubject()) %></h1>
         <div class="post-meta">
-            <span>작성자: <b><%= escAttr(articleWriter) %></b></span>
+            <span class="writer-cell">작성자: <%= util.Avatar.html(request.getContextPath(), article.getWriterProfileImg(), articleWriter, "md") %><b><%= escAttr(articleWriter) %></b></span>
             <span>작성일: <%= article.getRegDate() != null ? sdf.format(article.getRegDate()) : "" %></span>
             <span>조회수: <%= article.getReadcount() %></span>
         </div>

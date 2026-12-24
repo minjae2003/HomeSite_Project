@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/header.css?v=20261117d">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/layout.css">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/mobile.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/avatar.css?v=20261130">
 
 <header id="siteHeader">
     <div class="logo"><a href="${pageContext.request.contextPath}/main/index.jsp">🏠 자취의 품격</a></div>

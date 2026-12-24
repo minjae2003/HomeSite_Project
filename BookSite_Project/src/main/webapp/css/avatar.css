@@ -1,0 +1,15 @@
+@charset "UTF-8";
+/* 작성자 프로필 동그라미 (게시판 목록·글 상세) */
+.writer-cell { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; vertical-align: middle; }
+.writer-cell .writer-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+.avatar { display: inline-block; flex-shrink: 0; border-radius: 50%; object-fit: cover; background: #e5e7eb; vertical-align: middle; }
+.avatar-sm { width: 24px; height: 24px; }
+.avatar-md { width: 30px; height: 30px; }
+
+.avatar-initial {
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #ffffff; font-weight: 700; line-height: 1; user-select: none;
+}
+.avatar-sm.avatar-initial { font-size: 11px; }
+.avatar-md.avatar-initial { font-size: 13px; }

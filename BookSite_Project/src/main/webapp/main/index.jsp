@@ -43,7 +43,7 @@
         <main class="main-content">
             <div class="notice-banner">
                 📢 필독! 자취의 품격 공지사항 <br>
-                <small>[공지] 9월 사이트 완성작업 및 서버 안정화 작업 안내 (09/07~)</small>
+                <a href="https://jachiclass.com/noticeboard/content.jsp?num=41&pageNum=1&category=ALL"><small>[공지] 자취의 품격에 오신 걸 환영합니다!!</small></a>
             </div>
 
             <div class="board-grid">

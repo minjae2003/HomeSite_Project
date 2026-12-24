@@ -128,7 +128,7 @@
         <span class="notice-badge <%= isEvent ? "EVENT" : isFixed ? "FIX" : "NORMAL" %>"><%= isEvent ? (isFixed ? "📌 🎉 고정 이벤트" : "🎉 이벤트공지") : (isFixed ? "📌 고정공지" : "📝 일반공지") %></span>
         <h1 class="post-title"><%= escAttr(article.getSubject()) %></h1>
         <div class="post-meta">
-            <span>작성자: <b><%= escAttr(articleWriter) %></b></span>
+            <span class="writer-cell">작성자: <%= util.Avatar.html(request.getContextPath(), article.getWriterProfileImg(), articleWriter, "md") %><b><%= escAttr(articleWriter) %></b></span>
             <span>작성일: <%= article.getRegDate() != null ? sdf.format(article.getRegDate()) : "" %></span>
             <span>조회수: <%= article.getReadcount() %></span>
         </div>

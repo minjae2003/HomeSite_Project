@@ -133,7 +133,7 @@ public class BoardDAO {
         try {
             conn = getConnection();
 
-            String sql = "SELECT b.*, (SELECT COUNT(*) FROM BOARD_COMMENT c WHERE c.board_num = b.num) AS comment_count FROM BOARD b"
+            String sql = "SELECT b.*, (SELECT COUNT(*) FROM BOARD_COMMENT c WHERE c.board_num = b.num) AS comment_count, (SELECT p.profile_img FROM MEMBER_PROFILE p WHERE p.user_id = b.writer_id) AS writer_profile_img FROM BOARD b"
                     + (isBest(category) ? HOT_JOINS : "");
             boolean freeboardScoped = "FREE_ALL".equalsIgnoreCase(category) || "FREE_BEST".equalsIgnoreCase(category);
             boolean filter = category != null && !category.isEmpty() && !freeboardScoped
@@ -176,6 +176,7 @@ public class BoardDAO {
 
                     try { article.setWriterId(rs.getString("writer_id")); } catch (Exception e) {}
                     try { article.setWriterNickname(rs.getString("writer_nickname")); } catch (Exception e) {}
+                    try { article.setWriterProfileImg(rs.getString("writer_profile_img")); } catch (Exception e) {}
                     try { article.setLikeCount(rs.getInt("like_count")); } catch (Exception e) {}
                     try { article.setCategory(rs.getString("board_type")); } catch (Exception e) {}
                     try { article.setNoticeType(rs.getString("category")); } catch (Exception e) {}
@@ -204,7 +205,7 @@ public class BoardDAO {
         try {
             conn = getConnection();
 
-            String sql = "SELECT b.*, (SELECT COUNT(*) FROM BOARD_COMMENT c WHERE c.board_num = b.num) AS comment_count FROM BOARD b"
+            String sql = "SELECT b.*, (SELECT COUNT(*) FROM BOARD_COMMENT c WHERE c.board_num = b.num) AS comment_count, (SELECT p.profile_img FROM MEMBER_PROFILE p WHERE p.user_id = b.writer_id) AS writer_profile_img FROM BOARD b"
                     + (isBest(category) ? HOT_JOINS : "");
             boolean freeboardScoped = "FREE_ALL".equalsIgnoreCase(category) || "FREE_BEST".equalsIgnoreCase(category);
             boolean filter = category != null && !category.isEmpty() && !freeboardScoped
@@ -250,6 +251,7 @@ public class BoardDAO {
 
                     try { article.setWriterId(rs.getString("writer_id")); } catch (Exception e) {}
                     try { article.setWriterNickname(rs.getString("writer_nickname")); } catch (Exception e) {}
+                    try { article.setWriterProfileImg(rs.getString("writer_profile_img")); } catch (Exception e) {}
                     try { article.setLikeCount(rs.getInt("like_count")); } catch (Exception e) {}
                     try { article.setCategory(rs.getString("board_type")); } catch (Exception e) {}
                     try { article.setNoticeType(rs.getString("category")); } catch (Exception e) {}
@@ -353,7 +355,7 @@ public class BoardDAO {
 
         try {
             conn = getConnection();
-            String sql = "SELECT * FROM BOARD WHERE num = ?";
+            String sql = "SELECT b.*, (SELECT p.profile_img FROM MEMBER_PROFILE p WHERE p.user_id = b.writer_id) AS writer_profile_img FROM BOARD b WHERE b.num = ?";
             pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, num);
             rs = pstmt.executeQuery();
@@ -369,6 +371,7 @@ public class BoardDAO {
 
                 try { board.setWriterId(rs.getString("writer_id")); } catch (Exception e) {}
                 try { board.setWriterNickname(rs.getString("writer_nickname")); } catch (Exception e) {}
+                try { board.setWriterProfileImg(rs.getString("writer_profile_img")); } catch (Exception e) {}
                 try { board.setLikeCount(rs.getInt("like_count")); } catch (Exception e) {}
                 try { board.setCategory(rs.getString("board_type")); } catch (Exception e) {}
                 try { board.setNoticeType(rs.getString("category")); } catch (Exception e) {}
@@ -627,7 +630,8 @@ public class BoardDAO {
 
         try {
             conn = getConnection();
-            String sql = "SELECT b.*, (SELECT COUNT(*) FROM BOARD_COMMENT c WHERE c.board_num = b.num) AS comment_count " +
+            String sql = "SELECT b.*, (SELECT COUNT(*) FROM BOARD_COMMENT c WHERE c.board_num = b.num) AS comment_count, " +
+                         "(SELECT p.profile_img FROM MEMBER_PROFILE p WHERE p.user_id = b.writer_id) AS writer_profile_img " +
                          "FROM BOARD b WHERE b.board_type = 'NOTICE'";
             boolean filter = noticeType != null && !noticeType.isEmpty() && !"ALL".equalsIgnoreCase(noticeType);
             boolean eventFilter = filter && "EVENT".equalsIgnoreCase(noticeType);   // 이벤트 탭: 고정 이벤트 포함
@@ -655,6 +659,7 @@ public class BoardDAO {
 
                     try { article.setWriterId(rs.getString("writer_id")); } catch (Exception e) {}
                     try { article.setWriterNickname(rs.getString("writer_nickname")); } catch (Exception e) {}
+                    try { article.setWriterProfileImg(rs.getString("writer_profile_img")); } catch (Exception e) {}
                     try { article.setLikeCount(rs.getInt("like_count")); } catch (Exception e) {}
                     try { article.setNoticeType(rs.getString("category")); } catch (Exception e) {}
                     try { article.setCommentCount(rs.getInt("comment_count")); } catch (Exception e) {}
@@ -681,7 +686,8 @@ public class BoardDAO {
 
         try {
             conn = getConnection();
-            String sql = "SELECT b.*, (SELECT COUNT(*) FROM BOARD_COMMENT c WHERE c.board_num = b.num) AS comment_count " +
+            String sql = "SELECT b.*, (SELECT COUNT(*) FROM BOARD_COMMENT c WHERE c.board_num = b.num) AS comment_count, " +
+                         "(SELECT p.profile_img FROM MEMBER_PROFILE p WHERE p.user_id = b.writer_id) AS writer_profile_img " +
                          "FROM BOARD b WHERE b.board_type = 'NOTICE' AND (b.subject LIKE ? OR b.content LIKE ?)";
             boolean filter = noticeType != null && !noticeType.isEmpty() && !"ALL".equalsIgnoreCase(noticeType);
             boolean eventFilter = filter && "EVENT".equalsIgnoreCase(noticeType);   // 이벤트 탭: 고정 이벤트 포함
@@ -712,6 +718,7 @@ public class BoardDAO {
 
                     try { article.setWriterId(rs.getString("writer_id")); } catch (Exception e) {}
                     try { article.setWriterNickname(rs.getString("writer_nickname")); } catch (Exception e) {}
+                    try { article.setWriterProfileImg(rs.getString("writer_profile_img")); } catch (Exception e) {}
                     try { article.setLikeCount(rs.getInt("like_count")); } catch (Exception e) {}
                     try { article.setNoticeType(rs.getString("category")); } catch (Exception e) {}
                     try { article.setCommentCount(rs.getInt("comment_count")); } catch (Exception e) {}

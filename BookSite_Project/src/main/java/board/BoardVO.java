@@ -16,6 +16,7 @@ public class BoardVO {
     private int commentCount;
 
     private String noticeType;
+    private String writerProfileImg;   // 작성자 프로필 사진 파일명 (MEMBER_PROFILE, 없으면 null)
 
     public int getNum() { return num; }
     public void setNum(int num) { this.num = num; }
@@ -53,6 +54,9 @@ public class BoardVO {
     public void setCommentCount(int commentCount) {
         this.commentCount = commentCount;
     }
+
+    public String getWriterProfileImg() { return writerProfileImg; }
+    public void setWriterProfileImg(String writerProfileImg) { this.writerProfileImg = writerProfileImg; }
 
     public String getNoticeType() { return noticeType != null ? noticeType : "NORMAL"; }
     public void setNoticeType(String noticeType) { this.noticeType = noticeType; }
