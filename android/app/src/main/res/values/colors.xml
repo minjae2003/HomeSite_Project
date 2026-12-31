@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 브랜드: 웹사이트(jachiclass.com)의 주황색과 같음 -->
+    <color name="brand">#F97316</color>
+    <color name="brand_dark">#EA580C</color>
+    <color name="brand_deep">#7C2D12</color>
+    <color name="brand_soft">#FFEDD5</color>
+    <color name="brand_softer">#FFF7ED</color>
+
+    <!-- 글자 -->
+    <color name="text_primary">#1F2937</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="text_tertiary">#9CA3AF</color>
+
+    <!-- 바탕·선 -->
+    <color name="bg">#F7F8FC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_muted">#F3F4F6</color>
+    <color name="divider">#E5E7EB</color>
+    <color name="error">#DC2626</color>
+
+    <!-- 게시판 이름표 -->
+    <color name="board_tip">#10B981</color>
+    <color name="board_free">#5B8DEF</color>
+    <color name="board_qna">#8B5CF6</color>
+    <color name="board_recipe">#F97316</color>
+    <color name="board_notice">#EF4444</color>
+    <color name="board_event">#EC4899</color>
+
+    <!-- 프로젝트 템플릿이 쓰던 이름 (지우면 다른 파일에서 찾을 수 있어 남겨 둠) -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <!-- 앱 아이콘 배경 -->
+    <color name="ic_launcher_bg">#FFF3E4</color>
+</resources>

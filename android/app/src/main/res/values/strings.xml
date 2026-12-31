@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">자취의 품격</string>
+    <string name="app_tagline">혼자 사는 일상을 함께 나누는 자취 커뮤니티</string>
+
+    <!-- 하단 탭 -->
+    <string name="tab_home">홈</string>
+    <string name="tab_board">게시판</string>
+    <string name="tab_checklist">체크리스트</string>
+    <string name="tab_noti">알림</string>
+    <string name="tab_my">마이</string>
+
+    <!-- 공통 -->
+    <string name="ok">확인</string>
+    <string name="cancel">취소</string>
+    <string name="delete">삭제</string>
+    <string name="more">더보기</string>
+    <string name="login">로그인</string>
+    <string name="logout">로그아웃</string>
+    <string name="no_browser">이 링크를 열 수 있는 앱이 없어요.</string>
+    <string name="no_file_app">파일을 고를 수 있는 앱이 없어요.</string>
+
+    <!-- 글 목록 -->
+    <string name="flag_pinned">고정</string>
+    <string name="flag_event">이벤트</string>
+    <string name="post_meta">%1$s · %2$s · 조회 %3$s</string>
+    <string name="empty_notice">등록된 공지가 없어요.</string>
+    <string name="empty_hot">아직 인기글이 없어요.</string>
+    <string name="empty_board">아직 글이 없어요. 첫 글을 남겨 보세요!</string>
+    <string name="empty_search">검색 결과가 없어요.</string>
+
+    <!-- 홈 -->
+    <string name="home_stats">오늘 방문 %1$s명 · 회원 %2$s명</string>
+    <string name="home_welcome_title">자취가 처음이신가요?</string>
+    <string name="home_welcome_sub">자취의 품격 이용 안내 보러 가기</string>
+    <string name="home_notice">필독 공지</string>
+    <string name="home_hot">실시간 인기글</string>
+    <string name="home_hot_sub">최근 %1$d시간 기준</string>
+    <string name="home_latest">게시판 최신글</string>
+    <string name="home_error">%1$s\n눌러서 다시 시도</string>
+
+    <!-- 게시판 -->
+    <string name="board_search_hint">제목·내용으로 검색</string>
+    <string name="write">글쓰기</string>
+    <string name="write_title">글쓰기</string>
+
+    <!-- 글 보기 -->
+    <string name="detail_meta">%1$s · 조회 %2$s</string>
+    <string name="attachment_row">%1$s (%2$s)</string>
+    <string name="like_count">좋아요 %1$s</string>
+    <string name="comment_header">댓글 %1$d</string>
+    <string name="comment_empty">아직 댓글이 없어요. 첫 댓글을 남겨 보세요.</string>
+    <string name="comment_hint">댓글을 입력하세요</string>
+    <string name="comment_send">댓글 보내기</string>
+    <string name="comment_need_text">댓글 내용을 입력해 주세요.</string>
+    <string name="comment_delete_confirm">이 댓글을 삭제할까요?</string>
+    <string name="comment_login">로그인하고 댓글 쓰기</string>
+    <string name="share">공유</string>
+    <string name="share_title">글 공유하기</string>
+    <string name="open_browser">웹에서 보기</string>
+
+    <!-- 로그인 -->
+    <string name="login_sub">웹사이트와 같은 계정으로 로그인하면\n댓글·좋아요·알림을 쓸 수 있어요.</string>
+    <string name="id">아이디</string>
+    <string name="password">비밀번호</string>
+    <string name="need_id">아이디를 입력해 주세요.</string>
+    <string name="need_pw">비밀번호를 입력해 주세요.</string>
+    <string name="signup">회원가입</string>
+    <string name="find_account">아이디·비밀번호 찾기</string>
+    <string name="welcome">%1$s님, 반가워요!</string>
+    <string name="consent_title">약관 동의가 필요해요</string>
+    <string name="consent_message">바뀐 이용약관·개인정보처리방침에 아직 동의하지 않으셨어요. 웹사이트에 로그인하면 동의 화면이 나와요. 앱 안 동의 화면은 다음 업데이트에서 추가돼요.</string>
+
+    <!-- 체크리스트 -->
+    <string name="checklist_title">자취 체크리스트</string>
+
+    <!-- 알림 -->
+    <string name="noti_title">알림</string>
+    <string name="noti_need_login">로그인하면 내 글에 달린 댓글과\n공지 알림을 여기서 볼 수 있어요.</string>
+    <string name="noti_empty">아직 알림이 없어요.\n내 글에 댓글이나 추천이 달리면 알려 드릴게요.</string>
+    <string name="noti_read_all">모두 읽음</string>
+    <string name="noti_post_deleted">삭제된 게시글이에요.</string>
+    <string name="noti_inquiry">문의</string>
+    <string name="write_need_login">글을 쓰려면 로그인해 주세요.</string>
+    <string name="update_title">새 버전이 있어요</string>
+    <string name="update_required_title">업데이트가 필요해요</string>
+    <string name="update_message">버전 %1$s이(가) 나왔어요.\n%2$s</string>
+    <string name="update_required_message">지금 버전은 더 이상 쓸 수 없어요. 새 버전(%1$s)을 설치해 주세요.</string>
+    <string name="update_download">내려받기</string>
+    <string name="update_later">나중에</string>
+    <string name="update_close">앱 닫기</string>
+
+    <!-- 마이 -->
+    <string name="my_title">마이</string>
+    <string name="my_login_title">로그인이 필요해요</string>
+    <string name="my_login_sub">댓글·좋아요·알림을 쓰려면 로그인해 주세요.</string>
+    <string name="my_account">아이디 %1$s</string>
+    <string name="my_admin">관리자</string>
+    <string name="menu_section_info">정보</string>
+    <string name="menu_terms">이용약관</string>
+    <string name="menu_privacy">개인정보처리방침</string>
+    <string name="menu_rules">운영정책</string>
+    <string name="menu_site">웹사이트로 보기</string>
+    <string name="menu_version">앱 버전 %1$s</string>
+    <string name="logout_confirm">로그아웃할까요?</string>
+    <string name="logout_done">로그아웃했어요.</string>
+    <string name="board_section_general">일반 게시판</string>
+    <string name="board_section_notice">공지사항</string>
+    <string name="board_search_notice_hint">공지 제목·내용으로 검색</string>
+    <string name="post_edit">수정</string>
+    <string name="post_delete">삭제</string>
+    <string name="post_edit_title">글 수정</string>
+    <string name="post_delete_confirm">이 글을 삭제할까요?\n댓글과 첨부파일도 함께 지워지고 되돌릴 수 없어요.</string>
+    <string name="post_deleted">글을 삭제했어요.</string>
+    <string name="admin_section">관리자 메뉴</string>
+    <string name="admin_members">👥  회원 관리</string>
+    <string name="admin_inquiries">📮  문의 관리</string>
+    <string name="admin_words">🚫  금칙어 관리</string>
+    <string name="admin_notice_write">📢  공지 쓰기</string>
+    <string name="admin_members_title">회원 관리</string>
+    <string name="admin_inquiries_title">문의 관리</string>
+    <string name="admin_words_title">금칙어 관리</string>
+    <string name="admin_notice_title">공지 쓰기</string>
+    <string name="push_channel_name">활동 알림</string>
+    <string name="push_channel_desc">내 글의 댓글·추천, 새 공지, 문의 답변</string>
+    <string name="push_permission_title">알림을 받을까요?</string>
+    <string name="push_permission_message">내 글에 댓글이나 추천이 달리면 앱을 열지 않아도 알려 드려요.</string>
+    <string name="push_permission_ok">알림 받기</string>
+    <string name="push_permission_later">나중에</string>
+</resources>

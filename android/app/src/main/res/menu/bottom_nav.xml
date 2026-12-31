@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 아이디는 navigation/nav_graph.xml의 화면 아이디와 같아야 탭이 연결된다 -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_home" android:icon="@drawable/ic_home" android:title="@string/tab_home" />
+    <item android:id="@+id/nav_board" android:icon="@drawable/ic_board" android:title="@string/tab_board" />
+    <item android:id="@+id/nav_checklist" android:icon="@drawable/ic_checklist" android:title="@string/tab_checklist" />
+    <item android:id="@+id/nav_noti" android:icon="@drawable/ic_bell" android:title="@string/tab_noti" />
+    <item android:id="@+id/nav_my" android:icon="@drawable/ic_person" android:title="@string/tab_my" />
+</menu>

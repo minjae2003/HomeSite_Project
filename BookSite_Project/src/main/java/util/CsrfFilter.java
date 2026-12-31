@@ -21,7 +21,7 @@ public class CsrfFilter implements Filter {
         HttpServletRequest request = (HttpServletRequest) req;
         HttpServletResponse response = (HttpServletResponse) res;
 
-        if ("POST".equalsIgnoreCase(request.getMethod())) {
+        if ("POST".equalsIgnoreCase(request.getMethod()) && !isAppApi(request)) {
             if (request.getCharacterEncoding() == null) request.setCharacterEncoding("UTF-8");
 
             if (!CsrfUtil.isValid(request)) {
@@ -30,6 +30,17 @@ public class CsrfFilter implements Filter {
             }
         }
         chain.doFilter(req, res);
+    }
+
+    /**
+     * 앱 API(/api/)는 세션 쿠키가 아니라 Authorization 헤더의 토큰으로만 로그인을 확인한다.
+     * 다른 사이트가 브라우저에게 이 헤더를 붙이게 할 수는 없으므로 CSRF 토큰 검사가 필요 없다.
+     * (api.ApiServlet은 세션을 쓰지 않는다)
+     */
+    private static boolean isAppApi(HttpServletRequest request) {
+        // getRequestURI()는 "/api/../member/loginPro.jsp" 같은 원본 주소를 그대로 주므로 쓰지 않는다.
+        // getServletPath()는 Tomcat이 정리한 뒤 실제로 연결된 서블릿 기준 경로라서 /api/* 서블릿일 때만 "/api"다.
+        return "/api".equals(request.getServletPath());
     }
 
     private void reject(HttpServletRequest request, HttpServletResponse response) throws IOException {

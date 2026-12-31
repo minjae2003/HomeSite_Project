@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 프로필 사진이 없을 때: 연회색 원 + 사람 모양 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <path
+        android:fillColor="#FFE5E7EB"
+        android:pathData="M20,0a20,20 0,1 1,0 40a20,20 0,1 1,0 -40z" />
+    <path
+        android:fillColor="#FF9CA3AF"
+        android:pathData="M20,20.5c3.04,0 5.5,-2.46 5.5,-5.5S23.04,9.5 20,9.5 14.5,11.96 14.5,15 16.96,20.5 20,20.5zM20,23.25c-3.67,0 -11,1.84 -11,5.5V31h22v-2.25c0,-3.66 -7.33,-5.5 -11,-5.5z" />
+</vector>

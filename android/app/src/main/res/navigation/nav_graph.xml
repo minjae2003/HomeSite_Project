@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.jachiclass.app.ui.home.HomeFragment"
+        android:label="@string/tab_home" />
+    <fragment
+        android:id="@+id/nav_board"
+        android:name="com.jachiclass.app.ui.board.BoardFragment"
+        android:label="@string/tab_board" />
+    <fragment
+        android:id="@+id/nav_checklist"
+        android:name="com.jachiclass.app.ui.checklist.ChecklistFragment"
+        android:label="@string/tab_checklist" />
+    <fragment
+        android:id="@+id/nav_noti"
+        android:name="com.jachiclass.app.ui.notify.NotificationsFragment"
+        android:label="@string/tab_noti" />
+    <fragment
+        android:id="@+id/nav_my"
+        android:name="com.jachiclass.app.ui.my.MyFragment"
+        android:label="@string/tab_my" />
+</navigation>
