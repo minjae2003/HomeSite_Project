@@ -16,5 +16,5 @@ Disallow: /*writeForm.jsp
 Disallow: /*updateForm.jsp
 Disallow: /*Pro.jsp
 Disallow: /*keyword=
-
+Disallow: /api/
 Sitemap: https://jachiclass.com/sitemap.xml
